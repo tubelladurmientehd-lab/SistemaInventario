@@ -1,0 +1,89 @@
+<div class="container-fluid pb-5" style="background-color: #f3f4f6; min-height: 100vh; padding-top: 1.5rem;">
+  
+  <!-- Barra Superior Estilo SaaS -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white rounded-3 shadow-sm px-4 mb-4 mx-3">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold text-dark d-flex align-items-center gap-2" href="#">
+        <i class="bi bi-box-seam-fill fs-4" style="color: #6366f1;"></i>
+        <span>Inventario<span style="color: #6366f1;">Pro</span></span>
+      </a>
+      <span class="text-muted small"><i class="bi bi-shield-check text-success"></i> Panel de Control Activo</span>
+    </div>
+  </nav>
+
+  <div class="container-fluid px-3">
+    <!-- Encabezado y Botón Principal -->
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <div>
+        <h2 class="fw-bold mb-1" style="color: #111827;">Gestión de Productos</h2>
+        <p class="text-muted mb-0">Controla el stock, los precios y el catálogo general en tiempo real.</p>
+      </div>
+      <button (click)="agregarProducto()" class="btn text-white px-4 py-2 shadow-sm" style="background-color: #6366f1; border-radius: 8px; font-weight: 600; border: none;">
+        <i class="bi bi-plus-lg me-2"></i> Nuevo Producto
+      </button>
+    </div>
+
+    <!-- Tarjetas de Estadísticas (Para que no se vea vacío arriba) -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-4">
+        <div class="p-3 bg-white rounded-3 shadow-sm border-0 d-flex align-items-center gap-3">
+          <div class="rounded-3 p-3" style="background-color: #e0e7ff; color: #4338ca;">
+            <i class="bi bi-boxes fs-4"></i>
+          </div>
+          <div>
+            <span class="text-muted small d-block">Total en Catálogo</span>
+            <h4 class="fw-bold mb-0 text-dark">{{ productos.length }} Productos</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tarjeta Principal con la Tabla -->
+    <div class="card border-0 shadow-sm" style="border-radius: 12px;">
+      <div class="card-body p-4">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead style="background-color: #f9fafb;">
+              <tr>
+                <th class="py-3 text-secondary text-uppercase" style="font-size: 0.75rem; letter-spacing: 0.05em;">Código</th>
+                <th class="py-3 text-secondary text-uppercase" style="font-size: 0.75rem; letter-spacing: 0.05em;">Descripción</th>
+                <th class="py-3 text-secondary text-uppercase" style="font-size: 0.75rem; letter-spacing: 0.05em;">Precio</th>
+                <th class="py-3 text-secondary text-uppercase" style="font-size: 0.75rem; letter-spacing: 0.05em;">Estado / Stock</th>
+                <th class="py-3 text-secondary text-uppercase text-end" style="font-size: 0.75rem; letter-spacing: 0.05em;">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let producto of productos">
+                <td class="fw-semibold text-muted">#{{producto.idProducto}}</td>
+                <td>
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="rounded-circle d-flex justify-content-center align-items-center fw-bold shadow-sm" style="width: 38px; height: 38px; background-color: #f3f4f6; color: #6366f1;">
+                      <i class="bi bi-box-seam"></i>
+                    </div>
+                    <span class="fw-semibold text-dark">{{producto.descripcion}}</span>
+                  </div>
+                </td>
+                <td>
+                  <span class="fw-bold text-success fs-6">$ {{producto.precio | number:'1.2-2'}}</span>
+                </td>
+                <td>
+                  <span class="badge px-3 py-2" style="background-color: #dcfce7; color: #166534; font-weight: 500; border-radius: 6px;">
+                    <i class="bi bi-check-circle-fill me-1"></i> {{producto.existencias}} en almacén
+                  </span>
+                </td>
+                <td class="text-end">
+                  <button (click)="editarProducto(producto.idProducto)" class="btn btn-sm px-3 py-2 me-2 shadow-sm" style="background-color: #e0e7ff; color: #4338ca; border-radius: 6px; font-weight: 500; border: none;">
+                    <i class="bi bi-pencil-square me-1"></i> Editar
+                  </button>
+                  <button (click)="eliminarProducto(producto.idProducto)" class="btn btn-sm px-3 py-2 shadow-sm" style="background-color: #fee2e2; color: #991b1b; border-radius: 6px; font-weight: 500; border: none;">
+                    <i class="bi bi-trash me-1"></i> Borrar
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
